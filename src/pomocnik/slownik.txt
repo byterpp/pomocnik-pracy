@@ -1,0 +1,242 @@
+# Nazwa: jak bywa zapisana, ...  > co z tego wynika
+#   *  dowolna końcówka (python* = Python, Pythona, Pythonie)    !  dokładnie te litery, także wielkie (!Go, a nie "go")
+# Linia zaczynająca się od ~ wymienia rzeczy podobne: kto zna jedną, szybko nauczy się drugiej.
+# Polskie litery nie mają znaczenia. Własne słowa możesz dopisywać na końcu.
+
+programowanie: programowani* w dowolnym, w programowaniu, programowac, dowolny jezyk programowania, jezyk* programowania, programming language*, coding skills, basic programming, programming skills, software development, experience in programming, umiejetnosc* programowania, podstaw* programowania, programowania obiektowego, object-oriented
+Python: python* > programowanie
+Java: !Java, !Javy, !Java 8, !Java 11, !Java 17, !Java 21 > programowanie
+JavaScript: javascript*, !JS, ecmascript, java script > programowanie
+TypeScript: typescript* > JavaScript, programowanie
+C: !C, jezyk* C, !ANSI C, !Embedded C > programowanie
+C++: c++ > programowanie
+C#: c#, !C Sharp > programowanie
+.NET: .net, dotnet, asp.net, !NET > programowanie
+Go: golang*, !Go > programowanie
+Rust: !Rust, !Rusta > programowanie
+Kotlin: kotlin* > programowanie
+Swift: !Swift > programowanie
+PHP: php* > programowanie
+Ruby: !Ruby, ruby on rails > programowanie
+Scala: !Scala, !Scali > programowanie
+R: !R > programowanie
+MATLAB: matlab*, simulink* > programowanie
+VBA: vba > programowanie
+Bash: bash*, shell script*, skrypt* powloki, scripting in shell, shell > Linux
+PowerShell: powershell*
+HTML/CSS: html*, css*, scss, sass, tailwind*
+SQL: sql, t-sql, pl/sql, plsql, jezyk* sql > bazy danych
+
+React: !React, react.js, reactjs, !Reacta, !ReactJS, next.js > JavaScript
+Angular: angular* > JavaScript
+Vue: !Vue, vue.js, vuejs > JavaScript
+Node.js: node.js, nodejs, !Node, express.js, nestjs, nest.js > JavaScript
+three.js: three.js, webgl
+Django: django* > Python, backend
+Flask: !Flask, !Flaska > Python, backend
+FastAPI: fastapi, fast api > Python, REST API, backend
+Starlette: starlette > Python, REST API, backend
+Spring: !Spring, spring boot > Java, backend
+backend: backend*, back-end*
+frontend: frontend*, front-end*
+REST API: rest api*, restful*, !REST, rest/soap, web api*, api rest*, integracj* api, integracj* z api, api integration*
+GraphQL: graphql
+gRPC: grpc
+SOAP: !SOAP, wsdl
+JSON/XML: !JSON, !XML, yaml
+WordPress: wordpress*
+
+AI: !AI, sztuczn* inteligencj*, artificial intelligence, genai, gen ai, generative ai, generatywn* ai, generatywn* sztuczn* inteligencj*
+uczenie maszynowe: uczeni* maszynow*, machine learning, machine-learning, !ML, machine learningu, model* uczenia maszynowego > AI
+głębokie uczenie: deep learning*, gleboki* uczeni*, uczeni* glebokie*, siec* neuronow*, sieci neuronow*, neural network*, !DNN, !CNN, !RNN, transformer models > uczenie maszynowe
+LLM: llm*, large language model*, duz* model* jezykow*, model* jezykow*, language model* > AI, NLP
+agenci AI: agent* ai, ai agent*, llm agent*, agentic*, agentow*, multi-agent*, agent* llm, agenci ai, system* agentow* > LLM
+RAG: !RAG, retrieval-augmented generation, retrieval augmented generation > LLM
+MCP: !MCP, model context protocol > LLM
+tool calling: tool calling*, function calling, tool use, wywolywani* narzedzi > LLM
+prompt engineering: prompt engineering*, promptow*, !prompt, prompty, prompting, system prompt* > LLM
+ewaluacja modeli: ewaluacj* model*, model evaluation, ewaluacj*, llm evaluation*, evaluat* models, zbior* ewaluacyjn*, benchmark*, evals > uczenie maszynowe
+fine-tuning: fine-tun*, fine tun*, finetun*, dostrajani*, qlora, !LoRA, !PEFT > głębokie uczenie
+embeddingi: embedding*, wektorow* reprezentacj*
+bazy wektorowe: baz* wektorow*, vector database*, vector store*, vector db*, pinecone, weaviate, qdrant, chroma, chromadb, faiss, pgvector, milvus
+NLP: !NLP, natural language processing, przetwarzani* jezyka naturalnego, language processing > AI
+computer vision: computer vision, widzeni* komputerow*, wizj* komputerow*, wizji maszynowej, machine vision, analiz* obrazu, przetwarzani* obraz*, image processing, rozpoznawani* obraz* > AI
+OCR: !OCR
+rozpoznawanie mowy: rozpoznawani* mowy, speech-to-text, speech to text, speech recognition, !ASR, whisper
+przetwarzanie sygnałów: !DSP, przetwarzani* sygnalow, signal processing, przetwarzani* dzwieku, audio processing
+PyTorch: pytorch* > Python, głębokie uczenie
+TensorFlow: tensorflow* > Python, głębokie uczenie
+Keras: keras* > Python, głębokie uczenie
+JAX: !JAX > Python, głębokie uczenie
+scikit-learn: scikit-learn, scikit learn, sklearn > Python, uczenie maszynowe
+Hugging Face: hugging face, huggingface, hf transformers > głębokie uczenie
+LangChain: langchain* > LLM, Python
+LangGraph: langgraph > LLM, agenci AI, Python
+LlamaIndex: llamaindex, llama index > LLM, RAG, Python
+OpenAI API: openai*, !GPT-4, !GPT-5, chatgpt api, azure openai > LLM
+Anthropic API: anthropic*, claude api > LLM
+Ollama: ollama, llama.cpp, vllm > LLM
+CUDA: cuda, programowani* gpu, gpu programming
+ONNX: onnx*
+OpenCV: opencv > computer vision
+YOLO: yolo* > computer vision, głębokie uczenie
+MLOps: mlops, mlflow, kubeflow > uczenie maszynowe
+asystenci programowania AI: claude code, !Cursor, github copilot, copilot*, codex, windsurf, ai coding assistant*, asystent* programowania, lovable > AI
+narzędzia AI: narzedzi* ai, ai tool*, ai-assisted, chatgpt, !Claude, !Gemini, !Midjourney > AI
+
+NumPy: numpy > Python
+pandas: pandas* > Python, analiza danych
+matplotlib: matplotlib > Python, wizualizacja danych
+Seaborn: seaborn > Python, wizualizacja danych
+Plotly: plotly > Python, wizualizacja danych
+Jupyter: jupyter* > Python
+analiza danych: analiz* danych, data analysis, analyz* data, data analytics, analytical data, explor* data, prac* z danymi, working with data
+wizualizacja danych: wizualizacj* danych, data visuali*, dashboardy, dashboards, dashboardow
+przygotowanie danych: czyszczeni* danych, przygotowywani* dan*, przygotowani* danych, data preparation, data cleaning, zbior* danych, dataset*, pipeline danych, data pipeline*, preprocessing
+statystyka: statyst*, statistic*, rachun* prawdopodobienstwa
+prognozowanie: prognozowani*, forecasting, time series, szereg* czasow*
+Power BI: power bi, powerbi, !DAX > wizualizacja danych
+Tableau: tableau > wizualizacja danych
+Looker: looker*, google data studio > wizualizacja danych
+Excel: !Excel, !Excela, !Excelu, !Excelem, ms excel, microsoft excel, arkusz* kalkulacyjn*
+Spark: apache spark, !Spark, pyspark* > big data
+Hadoop: hadoop* > big data
+Airflow: airflow*
+Kafka: kafka*
+dbt: !dbt
+Databricks: databricks
+Snowflake: snowflake
+ETL: !ETL, !ELT, etl/elt, hurtowni* danych, data warehouse*
+big data: big data
+
+bazy danych: baz* danych, database*, relational database*, baz* relacyjn*, bazodanow*
+PostgreSQL: postgre* > SQL
+MySQL: mysql*, mariadb > SQL
+SQL Server: sql server, mssql, ms sql, microsoft sql > SQL
+Oracle DB: oracle database, oracle db, !Oracle > SQL
+SQLite: sqlite* > SQL
+MongoDB: mongo* > bazy danych, NoSQL
+NoSQL: nosql > bazy danych
+Redis: redis* > bazy danych
+Elasticsearch: elasticsearch, elastic search, opensearch, elastic stack, !ELK
+
+Git: !Git, !Gita, !Gitem, !Gicie, !GIT, system* kontroli wersji, version control*, kontrol* wersji
+GitHub: github* > Git
+GitLab: gitlab* > Git
+Bitbucket: bitbucket > Git
+CI/CD: ci/cd, !CI, continuous integration, continuous delivery, continuous deployment
+GitHub Actions: github actions > CI/CD, GitHub
+GitLab CI: gitlab ci* > CI/CD, GitLab
+Jenkins: jenkins* > CI/CD
+Azure DevOps: azure devops > CI/CD
+testy automatyczne: test* jednostkow*, unit test*, test* automatyczn*, automated test*, test automation, automatyzacj* testow, tdd, !testy
+pytest: pytest* > testy automatyczne, Python
+Selenium: selenium*, playwright*, cypress > testy automatyczne
+Docker: docker*, kontenery, konteneryzacj*, containers, containeri* > kontenery
+kontenery: kontener*, container*
+Kubernetes: kubernetes*, !K8s, !k8s, !AKS, !EKS, !GKE, !Helm > kontenery
+OpenShift: openshift > kontenery
+Terraform: terraform*, infrastructure as code, !IaC
+Ansible: ansible*
+Puppet: !Puppet, !Chef
+DevOps: devops*, !SRE, site reliability
+Prometheus: prometheus
+Grafana: grafana*
+Linux: linux*, ubuntu, debian, red hat, !RHEL, unix* > systemy operacyjne
+Windows Server: windows server, active directory
+systemy operacyjne: system* operacyjn*, operating system*
+sieci komputerowe: sieci komputerow*, siec* lan, tcp/ip, network protocol*, protokol* sieciow*, !VLAN, !VPN, computer network*, networking basics
+cyberbezpieczeństwo: cyberbezpieczen*, cybersecurity, cyber security, bezpieczenstw* it, !OWASP, !SOC, !SIEM
+chmura: chmur*, cloud platform*, cloud service*, cloud technolog*, cloud solution*, cloud computing, cloud environment*, !Cloud
+AWS: aws, amazon web services, !S3, !EC2, !ECS, !IAM, !KMS, !MWAA, !Lambda, aws lambda, lambda functions, cloudwatch, secrets manager, security groups, elastic load balancing, !ELB, !ASG, auto scaling groups, sagemaker, bedrock > chmura
+Azure: !Azure, microsoft azure > chmura
+Google Cloud: google cloud*, !GCP, vertex ai > chmura
+Oracle Cloud: oracle cloud*, !OCI > chmura
+Nextcloud: nextcloud*
+mikroserwisy: mikroserwis*, mikrouslug*, microservice*
+RabbitMQ: rabbitmq, message queue*, kolejk* komunikat*
+architektura oprogramowania: architektur* aplikacj*, architektur* oprogramowania, software architecture, wzorc* projektow*, design pattern*, !SOLID, system design
+algorytmy: algorytm, algorytmy, algorytmow, algorytmami, algorithm, algorithms, struktur* danych, data structure*
+code review: code review*, przegląd* kodu
+
+Google Analytics: google analytics, !GA4, mixpanel
+reklama w internecie: google ads, meta ads, facebook ads, seo, sem
+Agile: agile*, scrum*, kanban*, zwinn* metod*
+Jira: jira*, !Jirze
+Confluence: confluence
+Figma: figma*
+UX: !UX, !UI/UX, !UX/UI
+Microsoft 365: microsoft 365, office 365, !M365, ms office, microsoft office, pakiet* office, pakietu office, sharepoint, !Teams, power query
+Google Workspace: google workspace, g suite, google sheets, arkusz* google
+SAP: !SAP
+Salesforce: salesforce
+CRM: !CRM
+ServiceNow: servicenow
+Power Platform: power platform, power automate, power apps, powerapps > low-code
+low-code: low-code, low code, no-code, no code, nocode
+n8n: n8n, !Zapier, !Make, make.com > low-code
+RPA: !RPA, uipath*, blue prism, automation anywhere, robotic process automation
+automatyzacja procesów: automatyzacj* proces*, process automation, automatyzowani* proces*
+
+mikrokontrolery: mikrokontroler*, microcontroller*, embedded*, system* wbudowan*, firmware
+STM32: stm32* > mikrokontrolery
+Arduino: arduino* > mikrokontrolery
+ESP32: esp32*, esp8266 > mikrokontrolery
+Raspberry Pi: raspberry* > Linux
+RTOS: freertos, !RTOS, zephyr > mikrokontrolery
+UART/I2C/SPI: !UART, !I2C, !SPI, !CAN, magistral* can
+FPGA: fpga, vhdl, verilog
+IoT: iot, internet of things, internetu rzeczy, mqtt
+elektronika: elektronik*, electronics, schemat* elektr*, uklad* elektroniczn*
+projektowanie PCB: !PCB, altium, kicad, eagle
+PLC: !PLC, sterownik* plc, programowani* sterownikow, sterownik* przemyslow*
+TIA Portal: tia portal, step 7, step7, simatic*, !S7-1200, !S7-1500, siemens plc > PLC
+Studio 5000: studio 5000, rslogix, allen-bradley, allen bradley, rockwell > PLC
+CODESYS: codesys, twincat, beckhoff > PLC
+SCADA: scada*, wincc, wonderware, aveva, ignition
+HMI: !HMI, panel* operatorsk*
+roboty przemysłowe: robot* przemyslow*, industrial robot*, programowani* robotow, robot programming
+FANUC: fanuc* > roboty przemysłowe
+KUKA: !KUKA, !Kuka > roboty przemysłowe
+ABB: !ABB
+Universal Robots: universal robots, cobot*, robot* wspolpracujac* > roboty przemysłowe
+systemy wizyjne: system* wizyjn*, vision system*, irvision, cognex, keyence, halcon
+ROS: !ROS, !ROS2, robot operating system > roboty przemysłowe
+sieci przemysłowe: profinet, profibus, modbus, ethercat, ethernet/ip, opc ua, sieci przemyslow*
+regulacja i sterowanie: regulator* pid, !PID, teori* sterowania, control theory, control systems, uklad* regulacji, sterownik rozmyt*, fuzzy
+automatyka: automatyk*, industrial automation, automatyzacj* przemyslow*
+AutoCAD: autocad*
+SolidWorks: solidworks, inventor, catia
+EPLAN: eplan*
+LabVIEW: labview*
+MES: !MES
+utrzymanie ruchu: utrzymani* ruchu
+pneumatyka i hydraulika: pneumatyk*, hydraulik*, pneumatic*
+
+studia techniczne: studi* inzyniersk*, student* informatyki, wyksztalceni* wyzsz*, wyksztalceni* techniczn*, studi* informatyczn*, studi* techniczn*, wyksztalceni* kierunkow*, computer science, bachelor*, master's degree, !STEM, wyzsze techniczne, university degree, degree in, beng, inzynier* automatyk*, automatyk* i robotyk*, automation and robotics, kierunk* techniczn*, kierunk* informatyczn*, technical university
+status studenta: status studenta, status* student*, student* ostatni*, final-semester, final-year student*, student* studiow, uczen lub student, student status
+prawo jazdy: prawo jazdy, prawa jazdy, driving licen*
+
+~ PyTorch, TensorFlow, Keras, JAX
+~ AWS, Azure, Google Cloud, Oracle Cloud
+~ React, Angular, Vue
+~ JavaScript, TypeScript
+~ PostgreSQL, MySQL, SQL Server, Oracle DB, SQLite
+~ FastAPI, Flask, Django, Starlette
+~ GitHub Actions, GitLab CI, Jenkins, Azure DevOps
+~ GitHub, GitLab, Bitbucket
+~ LangChain, LangGraph, LlamaIndex, tool calling
+~ OpenAI API, Anthropic API, Ollama
+~ matplotlib, Seaborn, Plotly
+~ Power BI, Tableau, Looker
+~ Docker, Kubernetes
+~ Terraform, Ansible, Puppet
+~ DevOps, CI/CD
+~ TIA Portal, Studio 5000, CODESYS
+~ FANUC, KUKA, ABB, Universal Robots
+~ C, C++
+~ C++, C#
+~ Java, C#, Kotlin
+~ STM32, Arduino, ESP32
+~ bazy wektorowe, embeddingi
+~ Power Platform, n8n

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomocnik pracy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d4ed8'/><path d='M9 16.5l5 5L23.5 11' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<style>
+:root { --bg:#f5f6f8; --card:#fff; --ink:#1a1f2b; --soft:#5b6475; --line:#dce0e8; --accent:#1d4ed8; --on:#fff; --good:#15703c; --near:#8a5a00; --bad:#b42318; color-scheme:light }
+@media (prefers-color-scheme:dark) { :root { --bg:#12141a; --card:#1b1f28; --ink:#e8eaf0; --soft:#9aa3b5; --line:#2e3442; --accent:#8fb0ff; --on:#0c1530; --good:#6fd598; --near:#f0c060; --bad:#ff9c8f; color-scheme:dark } }
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 "Segoe UI",system-ui,sans-serif }
+button,input,textarea,select { font:inherit; color:inherit }
+button,.button { background:var(--card); border:1px solid var(--line); border-radius:9px; padding:7px 13px; cursor:pointer; text-decoration:none; color:inherit; display:inline-block }
+button:hover,.button:hover { border-color:var(--accent) }
+button.main { background:var(--accent); border-color:var(--accent); color:var(--on); font-weight:600 }
+button.small,.button.small { padding:3px 10px; font-size:14px; border-radius:7px }
+button.link { background:none; border:0; padding:0; color:var(--accent); text-align:left }
+button.link:hover { text-decoration:underline }
+button:disabled { opacity:.55; cursor:default }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+a { color:var(--accent) }
+input,textarea,select { background:var(--card); border:1px solid var(--line); border-radius:9px; padding:8px 11px }
+textarea { width:100%; resize:vertical; display:block }
+main { max-width:900px; margin:auto; padding:22px 20px 70px }
+h1 { font-size:23px; line-height:1.25; margin:0 0 4px } h2 { font-size:17px; margin:0 0 10px }
+.top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px }
+.top b { font-size:18px }
+.card { background:var(--card); border:1px solid var(--line); border-radius:13px; padding:18px 20px; margin:0 0 16px }
+.card textarea,.card input,.card select { background:var(--bg) }
+.soft { color:var(--soft) } .hint { color:var(--soft); font-size:14px; margin:6px 0 0 }
+.row { display:flex; flex-wrap:wrap; gap:9px; align-items:center } .row.gap { margin-top:12px }
+.problem { color:var(--bad); margin:10px 0 0 }
+.item { display:flex; gap:12px; align-items:center; padding:11px 0; border-top:1px solid var(--line) }
+.item:first-of-type { border-top:0 }
+.item > div:first-child { flex:1; min-width:0; overflow-wrap:anywhere }
+.item small { color:var(--soft); font-size:14px; display:block }
+.item button.link { font-weight:600; color:inherit }
+.late { color:var(--bad); font-weight:600 }
+.tag { font-size:13px; border:1px solid var(--line); border-radius:20px; padding:1px 9px; white-space:nowrap; color:var(--soft) }
+.tag.must { border-color:currentColor; color:var(--ink) }
+.score { text-align:right; white-space:nowrap; font-size:14px } .score small { display:block } .score b { font-size:16px }
+.chips { display:flex; flex-wrap:wrap; gap:7px }
+.chips button { font-size:14px; padding:4px 12px; border-radius:20px } .chips button[aria-pressed=true] { background:var(--accent); color:var(--on); border-color:var(--accent) }
+.big { font-size:19px; margin:0 0 4px } .big b { font-size:24px }
+.group { margin-top:18px } .group h3 { font-size:15px; margin:0 0 2px } .group h3::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; background:currentColor; margin-right:8px }
+.good h3 { color:var(--good) } .near h3 { color:var(--near) } .missing h3 { color:var(--bad) } .ask h3 { color:var(--soft) }
+.skill { display:flex; flex-wrap:wrap; gap:4px 10px; align-items:baseline; padding:7px 0; border-bottom:1px solid var(--line) }
+.skill > div { flex:1 1 300px; min-width:0; overflow-wrap:anywhere } .skill small { display:block; color:var(--soft); font-size:14px }
+.skill:last-child { border-bottom:0 }
+ul.plain { margin:4px 0 0; padding-left:20px } ul.plain li { margin:3px 0 }
+details summary { cursor:pointer; color:var(--soft) } details[open] summary { margin-bottom:8px }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; font:14px/1.5 "Segoe UI",system-ui,sans-serif; background:var(--bg); padding:12px; border-radius:9px; max-height:420px; overflow:auto; margin:0 }
+.fields { display:grid; grid-template-columns:1fr 1fr; gap:12px } .fields label { font-size:14px; color:var(--soft) } .fields input,.fields textarea { width:100%; margin-top:3px; color:var(--ink) } .wide { grid-column:1/-1 }
+#toast { position:fixed; bottom:22px; left:50%; translate:-50% 0; background:var(--ink); color:var(--bg); border-radius:10px; padding:10px 18px; max-width:90vw }
+@media (max-width:620px) { .fields { grid-template-columns:1fr } .item { flex-wrap:wrap } .item > div:first-child { flex-basis:100% } .score { text-align:left } main { padding:14px 12px 60px } }
+</style>
+</head>
+<body>
+<main id="main"></main>
+<div id="toast" role="status" hidden></div>
+<script>
+"use strict";
+let S = null, preview = null, filter = "open";
+const main = document.getElementById("main"), toast = document.getElementById("toast");
+const OPEN = ["saved", "sent", "task", "talk", "offer"];
+const LEVEL = { must: "wymagane", nice: "mile widziane", used: "w obowiązkach" };
+
+// Everything from ads is put on the page as text, never as HTML.
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "class") e.className = v;
+    else if (k === "value") e.value = v;
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  e.append(...kids.flat(3).filter(x => x !== null && x !== undefined && x !== false && x !== ""));
+  return e;
+}
+async function api(path, body) {
+  let r;
+  try { r = await fetch("/api/" + path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
+  catch { throw new Error("program jest wyłączony. Uruchom go jeszcze raz"); }
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error);
+  return data;
+}
+let timer, saving = null; // notes are saved when the field is left; a click elsewhere waits for that
+function say(text) { toast.textContent = text; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => toast.hidden = true, 4500); }
+function act(work) {
+  return async e => {
+    const b = e?.currentTarget instanceof HTMLButtonElement ? e.currentTarget : null;
+    if (b) b.disabled = true;
+    try { await saving; await work(e); } catch (x) { say(cap(x.message)); } finally { if (b) b.disabled = false; }
+  };
+}
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const button = (text, work, cls) => h("button", { type: "button", class: cls, onclick: act(work) }, text);
+const go = to => { if (location.hash === to || (!location.hash && to === "#/")) draw(); else location.hash = to; };
+const day = iso => new Date(iso + "T12:00").toLocaleDateString("pl-PL", { day: "numeric", month: "long", ...(iso.slice(0, 4) !== S.today.slice(0, 4) && { year: "numeric" }) });
+const plural = (n, one, few, many) => `${n} ${n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many}`;
+const days = n => plural(n, "dzień", "dni", "dni");
+const line = (...x) => x.filter(Boolean).join(" · ");
+
+// ---------- home ----------
+function home() {
+  const open = S.jobs.filter(j => OPEN.includes(j.status)), shown = filter === "open" ? open : S.jobs.filter(j => j.status === filter);
+  const used = Object.keys(S.statuses).filter(s => S.jobs.some(j => j.status === s));
+  if (filter !== "open" && !used.includes(filter)) { filter = "open"; return home(); }
+  return [
+    h("div", { class: "top" }, h("b", {}, "Pomocnik pracy"), button("Zamknij program", async () => {
+      await api("quit", {}); main.replaceChildren(h("div", { class: "card" }, h("h1", {}, "Program zamknięty"), h("p", { class: "soft" }, "Możesz zamknąć tę kartę."))); }, "small")),
+    S.cvs.some(c => !c.problem) ? null : h("section", { class: "card" }, h("h1", {}, "Zacznij od swojego CV"),
+      h("p", { class: "soft" }, "Program porówna z nim każde ogłoszenie. Plik zostaje na tym komputerze i nigdzie nie jest wysyłany. Czytam DOCX, HTML, TXT i MD. Możesz dodać dwie wersje, po polsku i po angielsku."),
+      S.cvs.map(c => cvRow(c)), h("div", { class: "row gap" }, button("Wybierz plik z CV", addCv, "main"))),
+    pasteBox(),
+    S.todo.length ? h("section", { class: "card" }, h("h2", {}, "Do zrobienia"), S.todo.map(todoRow)) : null,
+    S.jobs.length ? h("section", { class: "card" }, h("h2", {}, "Ogłoszenia"),
+      h("div", { class: "chips" }, chip("open", "W toku", open.length), used.map(s => chip(s, S.statuses[s], S.jobs.filter(j => j.status === s).length))),
+      h("div", { style: "margin-top:8px" }, shown.length ? shown.map(jobRow) : h("p", { class: "soft" }, "Nic tu nie ma."))) : null,
+    summary(), S.cvs.some(c => !c.problem) ? settings() : null,
+  ];
+}
+const chip = (id, name, n) => h("button", { type: "button", "aria-pressed": String(filter === id), onclick: () => { filter = id; draw(false); } }, `${name} ${n}`);
+function pasteBox() {
+  const problem = h("p", { class: "problem", hidden: true });
+  const field = h("textarea", { id: "source", rows: 2, placeholder: "Link albo cała skopiowana treść ogłoszenia", "aria-label": "Link albo treść ogłoszenia", onkeydown: e => { if (e.key === "Enter" && !e.shiftKey && !field.value.includes("\n")) { e.preventDefault(); check.click(); } } });
+  const check = h("button", { type: "button", class: "main" }, "Sprawdź");
+  check.onclick = async () => {
+    check.disabled = true; check.textContent = "Czytam ogłoszenie…"; problem.hidden = true;
+    try { preview = await api("analyze", { source: field.value }); go("#/nowe"); }
+    catch (e) { problem.textContent = cap(e.message); problem.hidden = false; }
+    check.disabled = false; check.textContent = "Sprawdź";
+  };
+  return h("section", { class: "card" }, h("h2", {}, "Sprawdź ogłoszenie"), field, h("div", { class: "row gap" }, check), problem);
+}
+function todoRow(t) {
+  const when = t.kind === "expires" ? (t.days ? `ogłoszenie znika za ${days(t.days)}` : "ogłoszenie znika dzisiaj") : t.days < 0 ? `spóźnione o ${days(-t.days)}` : "dzisiaj";
+  return h("div", { class: "item" }, h("div", {}, h("b", {}, t.what), " ", h("span", { class: t.days < 0 || t.kind === "expires" ? "late" : "soft" }, when),
+    h("small", {}, h("button", { type: "button", class: "link", onclick: () => go("#/job/" + t.job) }, line(t.title, t.company)))),
+    h("div", { class: "row" }, t.kind === "expires" ? button("Wysłane", () => change(t.job, "status", { status: "sent" }), "small") : [
+      button("Zrobione", () => change(t.job, "done"), "small"), button("Za tydzień", () => change(t.job, "postpone"), "small"),
+      t.status === "sent" ? button("Cisza, zamknij", () => change(t.job, "status", { status: "silence" }), "small") : null]));
+}
+function jobRow(j) {
+  const m = j.counts?.must, left = j.status === "saved" && j.expires ? (j.expires < S.today ? "ogłoszenie wygasło" : "do " + day(j.expires)) : "";
+  return h("div", { class: "item" }, h("div", {}, h("button", { type: "button", class: "link", onclick: () => go("#/job/" + j.id) }, j.title),
+    h("small", {}, line(j.company, j.location, j.salary)), h("small", {}, line(left, j.remind ? `${j.remind_what}: ${day(j.remind)}` : ""))),
+    m?.[1] ? h("div", { class: "score", title: "Ile z wymaganych umiejętności masz" }, h("b", {}, `${m[0]} z ${m[1]}`), h("small", { class: "soft" }, "wymaganych"), j.judge ? h("small", { class: "soft", title: "Wymagania, które trzeba ocenić samodzielnie" }, `+ ${j.judge} do oceny`) : null) : null,
+    h("span", { class: "tag" }, S.statuses[j.status]));
+}
+function summary() {
+  const s = S.stats;
+  if (!s.sent && !S.lacking.length) return null;
+  return h("section", { class: "card" }, h("h2", {}, "Podsumowanie"),
+    s.sent ? h("p", { style: "margin:0" }, line(`Wysłane CV: ${s.sent}`, `odpowiedzi: ${s.answered}`, `rozmowy: ${s.talks}`, `oferty: ${s.offers}`, s.wait !== null ? `na odpowiedź czekasz zwykle ${days(s.wait)}` : "")) : null,
+    S.lacking.length ? [h("p", { style: "margin:10px 0 0" }, "Czego najczęściej brakuje: ", S.lacking.map(([n, c], i) => [i ? ", " : "", h("b", {}, n), ` (${c})`])),
+      h("p", { class: "hint" }, "W nawiasie liczba zapisanych ogłoszeń, które o to proszą. To dobra podpowiedź, czego się uczyć.")] : null);
+}
+const addCv = async () => { await api("cv/pick", {}); await draw(); };
+function cvRow(c) {
+  return h("div", { class: "item" }, h("div", {}, h("b", {}, c.name), c.problem ? h("small", { class: "late" }, cap(c.problem)) :
+    h("small", {}, line(c.lang === "pl" ? "po polsku" : "po angielsku", plural(c.skills.length, "umiejętność", "umiejętności", "umiejętności"), plural(c.projects.length, "projekt", "projekty", "projektów"))),
+    c.problem ? null : h("details", {}, h("summary", {}, "co z niego odczytałem"), h("p", { class: "hint" }, c.skills.join(", ")), c.projects.length ? h("p", { class: "hint" }, "Projekty: " + c.projects.join(", ")) : null)),
+    button("Usuń z listy", async () => { await api("cv/remove", { path: c.path }); await draw(); }, "small"));
+}
+function settings() {
+  const said = Object.entries(S.answers);
+  return h("section", { class: "card" }, h("h2", {}, "Twoje CV"), S.cvs.map(cvRow), h("div", { class: "row gap" }, button("Dodaj plik", addCv, "small")),
+    h("p", { class: "hint" }, "Gdy zmienisz plik, program sam wczyta nową wersję."),
+    said.length ? h("details", { style: "margin-top:12px" }, h("summary", {}, `Twoje odpowiedzi (${said.length})`), said.map(([n, k]) =>
+      h("div", { class: "item" }, h("div", {}, `${n}: ${k ? "mam" : "nie mam"}`), button("Cofnij", () => answer(n, null), "small")))) : null);
+}
+
+// ---------- one ad ----------
+const change = async (id, what, body) => { await api(`jobs/${id}/${what}`, body || {}); await draw(false); };
+async function answer(name, known) {
+  await api("answer", { name, known });
+  if (location.hash === "#/nowe") preview = await api("analyze", { job: preview.job });
+  await draw(false);
+}
+function heading(job) {
+  return [h("h1", {}, job.title || "Nowe ogłoszenie"), h("p", { class: "soft", style: "margin:0" }, line(job.company, job.location, job.salary, job.expires ? "ważne do " + day(job.expires) : "")),
+    /^https?:/.test(job.url) ? h("p", { style: "margin:4px 0 0" }, h("a", { href: job.url, target: "_blank", rel: "noopener noreferrer" }, "Otwórz ogłoszenie")) : null];
+}
+function resultView(r) {
+  if (!r) return h("p", { class: "soft" }, "Do tego ogłoszenia nie ma treści, więc nie ma czego porównać.");
+  const of = (...states) => r.skills.filter(s => states.includes(s.state)).sort((a, b) => ["must", "nice", "used"].indexOf(a.level) - ["must", "nice", "used"].indexOf(b.level));
+  const row = (s, note, ...extra) => h("div", { class: "skill" }, h("div", {}, h("b", {}, s.name), note ? h("small", {}, note) : null), h("span", { class: "tag " + s.level, title: s.line }, LEVEL[s.level]), extra);
+  const group = (cls, title, items) => items.length ? h("div", { class: "group " + cls }, h("h3", {}, title), items) : null;
+  const quote = t => "„" + t + "”";
+  const [must, nice] = [r.counts.must, r.counts.nice];
+  const facts = [
+    r.seniority ? `Poziom: ${r.seniority}` : "", r.years ? `Oczekują doświadczenia: ${plural(r.years, "rok", "lata", "lat")}. Oceń, czy Twoje wystarczy` : "",
+    ...r.languages.map(l => `${cap(l.name)}${l.level ? " " + (l.exact ? "" : "około ") + l.level : ""}${l.must ? "" : " (mile widziany)"}: ` + ({ ok: `masz ${l.mine}`, judge: `masz ${l.mine}, ogłoszenie nie podaje poziomu wprost`, low: l.mine ? `masz ${l.mine}, to za mało` : "nie ma go w CV" })[l.state]),
+  ].filter(Boolean);
+  return [
+    h("p", { class: "big" }, must[1] ? ["Masz ", h("b", {}, `${must[0]} z ${must[1]}`), " wymaganych umiejętności", nice[1] ? [" i ", h("b", {}, `${nice[0]} z ${nice[1]}`), " mile widzianych"] : ""] :
+      nice[1] ? ["Masz ", h("b", {}, `${nice[0]} z ${nice[1]}`), " mile widzianych umiejętności"] : "Nie znalazłem tu umiejętności, które umiem porównać"),
+    r.unread.length + r.ask.length ? h("p", { class: "hint" }, `Oprócz tego ${plural(r.unread.length + r.ask.length, "wymaganie", "wymagania", "wymagań")} do samodzielnej oceny, na dole listy.`) : null,
+    r.has_requirements ? null : h("p", { class: "hint" }, "Ogłoszenie nie ma osobnej listy wymagań, więc biorę pod uwagę całą treść. Traktuj wynik ostrożnie."),
+    facts.length ? h("ul", { class: "plain" }, facts.map(f => h("li", {}, f))) : null,
+    r.projects.length ? h("div", { class: "group" }, h("b", {}, "Projekty, które warto podkreślić"), h("ul", { class: "plain" }, r.projects.map(p => h("li", {}, h("b", {}, p.name), h("span", { class: "soft" }, " – pokazuje: " + p.why.join(", ")))))) : null,
+    r.cv ? h("p", { class: "hint" }, `Wyślij CV ${r.lang === "pl" ? "po polsku" : "po angielsku"} (${r.cv}), bo w tym języku jest ogłoszenie.`) : null,
+    group("missing", "Brakuje", of("missing").map(s => row(s, s.because, button(s.because ? "Cofnij" : "Mam to", () => answer(s.skill, s.because ? null : true), "small")))),
+    group("near", "Nie masz, ale znasz coś podobnego", of("near").map(s => row(s, "W CV jest: " + s.because, button("Mam to", () => answer(s.skill, true), "small")))),
+    group("good", "Masz, ale tego CV o tym nie mówi. Rozważ dopisanie", [...of("known").map(s => row(s, "Zaznaczone przez Ciebie w programie", button("Cofnij", () => answer(s.skill, null), "small"))), ...of("other").map(s => row(s, "Jest tylko w drugiej wersji CV: " + quote(s.because)))]),
+    group("good", "Masz, choć CV nie nazywa tego wprost", of("implied").map(s => row(s, "Wynika z: " + s.because))),
+    group("good", "Masz w CV", of("have").map(s => row(s, quote(s.because)))),
+    group("ask", "Tych nazw nie znam. Masz to?", r.ask.map(n => h("div", { class: "skill" }, h("div", {}, h("b", {}, n)), button("Mam", () => answer(n, true), "small"), button("Nie mam", () => answer(n, false), "small")))),
+    r.unread.length ? h("div", { class: "group ask" }, h("h3", {}, "Oceń samodzielnie"), h("ul", { class: "plain" }, r.unread.map(u => h("li", {}, u)))) : null,
+  ];
+}
+function newView() {
+  const { job, result, twin } = preview, title = h("input", { value: job.title, maxlength: 200 }), company = h("input", { value: job.company, maxlength: 200 });
+  const save = status => async () => {
+    const { id } = await api("jobs", { ...job, title: title.value, company: company.value, status });
+    preview = null; say(status === "sent" ? "Zapisane. Za tydzień przypomnę, żeby zapytać o odpowiedź." : "Zapisane."); location.replace("#/job/" + id);
+  };
+  return [back(), h("section", { class: "card" }, heading(job),
+    twin ? h("p", { class: "problem" }, `To ogłoszenie już masz (${S.statuses[twin.status].toLowerCase()}, ${day(twin.created)}). `, h("button", { type: "button", class: "link", onclick: () => go("#/job/" + twin.id) }, "Pokaż")) : null,
+    job.title ? null : h("div", { class: "fields", style: "margin-top:12px" }, h("label", {}, "Stanowisko", title), h("label", {}, "Firma", company)),
+    h("div", { class: "row gap" }, button("Zapisz na później", save("saved"), "main"), button("CV już wysłane", save("sent")))),
+    h("section", { class: "card" }, resultView(result)), text(job)];
+}
+const back = () => h("div", { class: "top" }, h("button", { type: "button", class: "small", onclick: () => go("#/") }, "← Wszystkie ogłoszenia"));
+const text = job => job.text ? h("section", { class: "card" }, h("details", {}, h("summary", {}, "Treść ogłoszenia"), h("pre", {}, job.text))) : null;
+async function jobView(id) {
+  const { job, events, result } = await api("jobs/" + id);
+  const when = h("input", { type: "date", value: job.remind, "aria-label": "Data przypomnienia" }), what = h("input", { value: job.remind_what, placeholder: "O czym przypomnieć", maxlength: 200, "aria-label": "O czym przypomnieć", style: "flex:1; min-width:190px" });
+  const note = h("textarea", { rows: 4 }), names = { title: "Stanowisko", company: "Firma", location: "Miejsce", salary: "Wynagrodzenie", contact: "Kontakt (osoba, e-mail, telefon)", url: "Link" };
+  const keep = k => e => { saving = api(`jobs/${id}/edit`, { [k]: e.target.value }).then(() => say("Zapisane."), x => say(cap(x.message))); };
+  note.value = job.note; note.onchange = keep("note");
+  const inputs = Object.fromEntries(Object.keys(names).map(k => [k, h("input", { value: job[k], maxlength: 1000, onchange: keep(k) })]));
+  return [back(), h("section", { class: "card" }, heading(job), h("div", { class: "chips", style: "margin-top:14px" }, Object.entries(S.statuses).map(([s, name]) =>
+      h("button", { type: "button", "aria-pressed": String(job.status === s), onclick: act(() => change(id, "status", { status: s })) }, name))),
+      h("div", { class: "row gap" }, h("span", {}, "Przypomnij"), when, what, button("Ustaw", async () => { await api(`jobs/${id}/remind`, { day: when.value, what: what.value }); say(when.value ? "Ustawione." : "Bez przypomnienia."); await draw(false); }, "small"),
+        job.remind ? h("a", { class: "button small", href: `/api/jobs/${id}/przypomnienie.ics`, download: "przypomnienie.ics" }, "Do kalendarza") : null),
+      h("p", { class: "hint" }, "Program przypomina tylko wtedy, gdy jest otwarty. Jeśli wolisz powiadomienie w telefonie, dodaj datę do kalendarza.")),
+    h("section", { class: "card" }, resultView(result)),
+    h("section", { class: "card" }, h("h2", {}, "Notatki i dane"), h("div", { class: "fields" }, h("label", { class: "wide" }, "Notatki", note), Object.entries(names).map(([k, n]) => h("label", {}, n, inputs[k]))),
+      h("p", { class: "hint" }, "Zmiany zapisują się same."), h("div", { class: "row gap" }, button("Usuń ogłoszenie", async () => { if (confirm(`Usunąć „${job.title}” razem z notatkami i historią? Tego nie da się cofnąć.`)) { await api(`jobs/${id}/delete`, {}); go("#/"); } }))),
+    h("section", { class: "card" }, h("h2", {}, "Historia"), h("ul", { class: "plain" }, events.map(e => h("li", {}, h("span", { class: "soft" }, day(e.day) + ": "), e.what)))), text(job)];
+}
+let turn = 0;
+async function draw(top = true) {
+  const mine = ++turn, y = scrollY;
+  try {
+    S = await api("state");
+    const m = location.hash.match(/^#\/job\/(\d+)$/), opened = [...main.querySelectorAll("details")].map(d => d.open);
+    if (location.hash === "#/nowe" && !preview) return location.replace("#/");
+    const view = m ? await jobView(+m[1]) : location.hash === "#/nowe" ? newView() : home();
+    if (mine !== turn) return;
+    main.replaceChildren(...view.flat(3).filter(Boolean));
+    if (!top) [...main.querySelectorAll("details")].forEach((d, i) => d.open = !!opened[i]);
+    scrollTo(0, top ? 0 : y);
+  } catch (e) { main.replaceChildren(h("div", { class: "card" }, h("p", { class: "problem" }, cap(e.message)), button("Wróć na początek", () => go("#/")))); }
+}
+addEventListener("hashchange", () => draw());
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !["#/nowe"].includes(location.hash) && !/^#\/job/.test(location.hash) && !document.getElementById("source")?.value) draw(false); });
+draw();
+</script>
+</body>
+</html>
